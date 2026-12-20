@@ -1,0 +1,37 @@
+#!/bin/sh
+export PATH=/bin:/sbin:/usr/bin:/usr/sbin HOME=/tmp LANG=C.UTF-8 TERM=linux PYTHONDONTWRITEBYTECODE=1 SSL_CERT_FILE=/etc/ssl/certs/ca-certificates.crt
+mount -t devtmpfs devtmpfs /dev
+mount -t proc proc /proc
+mount -t sysfs sysfs /sys
+exec </dev/console >/dev/console 2>&1
+echo "BootMedic   /   Starting in memory. Please leave the USB connected."
+echo 2 >/proc/sys/kernel/printk
+if [ -d /sys/firmware/efi ]; then
+ modprobe efivarfs 2>/dev/null
+ mount -t efivarfs -o ro efivarfs /sys/firmware/efi/efivars 2>/dev/null
+fi
+for m in $(cat /modules); do modprobe "$m" 2>>/tmp/drivers; done
+sleep 3
+for b in /sys/class/block/*; do
+ [ -e "$b" ] || continue
+ case "${b##*/}" in sd*|hd*|nvme*|vd*|mmcblk*) blockdev --setro "/dev/${b##*/}" 2>/dev/null;; esac
+done
+for round in 1 2 3 4; do
+ for b in /sys/block/*; do
+   case "${b##*/}" in sd*|sr*|hd*|nvme*|vd*|mmcblk*) ;; *) continue;; esac
+   d=/dev/${b##*/}
+   [ "$(blkid -p -s LABEL -o value "$d" 2>/dev/null)" = BOOTMEDIC ] || continue
+   mount -t iso9660 -o ro,nosuid,nodev,noexec "$d" /media && break 2
+ done
+ sleep 2
+done
+# Keep the console available even if an individual diagnostic fails.
+while true; do
+ setsid cttyhack python3 -B -u /medic.py
+ case "$(cat /run/action 2>/dev/null)" in
+  off) poweroff -f;;
+  reboot) reboot -f;;
+ esac
+ echo "Restarting the diagnostic console in 5 seconds..."
+ sleep 5
+done

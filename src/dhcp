@@ -1,0 +1,9 @@
+#!/bin/sh
+case "$1" in
+ bound|renew)
+   ifconfig "$interface" "$ip" netmask "${subnet:-255.255.255.0}" up || exit 1
+   for gw in $router; do route add default gw "$gw" dev "$interface" && break; done
+   : >/etc/resolv.conf
+   for ns in $dns; do echo "nameserver $ns" >>/etc/resolv.conf; done;;
+ deconfig) ifconfig "$interface" 0.0.0.0 up;;
+esac

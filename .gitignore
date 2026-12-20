@@ -1,0 +1,13 @@
+.DS_Store
+__pycache__/
+*.pyc
+*.iso
+*.iso.sha256
+*.gguf
+*.img
+*.tar.gz
+*.zip
+*.log
+*.ppm
+/llama-simple
+/portable

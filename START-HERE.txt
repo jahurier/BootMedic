@@ -1,0 +1,85 @@
+BOOTMEDIC   /   Quick start for a Windows desktop
+=================================================
+
+Start here if the screen is black
+---------------------------------
+Unplug the USB, power down, then try one monitor connected directly to the
+graphics card. Try HDMI if you were using DisplayPort. Check the monitor's
+input. Power on and tap Delete or F2. If setup opens, restore only the boot
+mode or CSM setting he changed, if known. Take a picture before any changes.
+
+If there is still no logo, no setup screen and no boot menu, stop here.
+A USB program needs the board to start it. Get the motherboard model from
+the board or box and follow its manual for display and firmware recovery.
+Do not flash again, clear TPM, delete keys or wipe the HDD. If BitLocker
+is on, locate the 48-digit recovery key before changing firmware settings.
+https://aka.ms/myrecoverykey
+
+Make the USB on a working Windows PC or Mac
+--------------------------------------------
+1. Use a separate empty USB drive, 2 GB or larger. Keep the Windows installer.
+   Flashing erases the entire selected USB. Disconnect other external drives.
+2. Get balenaEtcher from https://etcher.balena.io/ and open it.
+3. Choose Flash from file and select BootMedic.iso. Do not unzip or simply
+   copy the ISO to a stick. No separate AI download or account is needed.
+4. Select target. Match the USB's name AND capacity. Flash and let it verify.
+5. Eject it. If the computer offers to format or initialize a drive, cancel.
+
+Run the checks
+--------------
+1. Plug the USB into a rear port on the desktop. A USB 2.0 port may work
+   better on an older board. Use a wired keyboard.
+2. Power on and tap the one-time boot menu key, often F12, F11, F8 or Esc.
+   Select the USB in the current working boot mode. Both legacy BIOS and
+   64-bit UEFI are supported. Avoid changing the motherboard mode to test.
+   This custom image is unsigned. Enforced Secure Boot can reject it.
+   Do not erase Secure Boot keys. Prefer official Microsoft recovery media
+   if blocked. Have the BitLocker key before making any firmware changes.
+3. Let the first option start. Keep the USB inserted. Allow a few minutes.
+4. Type 1 and press Enter for the full report. Take photos before shutdown.
+   Unknown or ? means inconclusive. No data is saved across reboots.
+5. Type 2 for the offline assistant. The first use checks the 1.1 GB model.
+   Ask "What does this scan tell me about switching to UEFI?" The model
+   can be wrong. Verify advice before acting. Ctrl+C cancels generation.
+6. For online help connect an Ethernet cable to a trusted router. Type 3.
+   Pick Microsoft Learn or DuckDuckGo. Enter a short query and approve with Y.
+   Only your query goes to that search service, which also sees your IP.
+   Never enter product keys, recovery keys or serial numbers. You can ask
+   the local AI about the selected excerpt. Search results are untrusted.
+   A blocked search or missing network driver does not stop offline checks.
+7. Option 4 gives partial Windows 11 checks. Option 5 explains recovery.
+   R restarts. P powers off. Remove the USB once powered off.
+
+What the results mean
+---------------------
+* The boot mode is how this USB started. It may differ from the HDD.
+* MBR plus a Windows folder suggests a legacy installation. Back up before
+  considering any conversion. Do not initialize or repartition the drive.
+* A detected EFI file and BCD are evidence only. They may be damaged.
+  Try Windows Boot Manager from the PC's one-time boot menu if available.
+  On UEFI only, the USB start menu can also try the first matching Windows
+  EFI loader after you type YES. Use only with one known, trusted Windows
+  installation. Windows may write to disk and request a BitLocker key.
+* If SMART reports FAILED or the disk clicks, power down and prioritize
+  recovery of the data. Do not run repair utilities or reinstall.
+* For Windows Startup Repair after a backup, use a separate official
+  Windows USB. Choose Repair your computer > Troubleshoot > Advanced
+  options > Startup Repair. This is a separate operation that can write
+  to disk. Do not select Install or delete partitions to troubleshoot.
+
+Scope
+-----
+Intel or AMD 64-bit PC. 4 GB RAM or more recommended for AI. No GPU needed.
+US keyboard. DHCP Ethernet only, with a limited driver set. No Wi-Fi setup.
+The scanner runs in memory, requests read-only access to internal disks
+and never mounts a Windows filesystem. It skips USB disks. It does not
+certify Windows 11 eligibility, activate Windows, or repair BIOS settings.
+The local model runs unprivileged and cannot execute commands. Web access
+is optional. This is a personal experimental build tested in emulation.
+Use Microsoft PC Health Check for eligibility once Windows starts.
+
+References
+----------
+https://support.microsoft.com/en-us/windows/security/devicesecurity/windows-11-and-secure-boot
+https://support.microsoft.com/en-us/windows/experience/startup-boot/startup-repair
+https://www.microsoft.com/software-download/windows11

@@ -1,0 +1,4 @@
+ahci ata_piix ata_generic pata_amd pata_via sata_nv sata_sil sata_sil24 sata_via sata_promise sata_sis pata_jmicron vmd nvme sd_mod sr_mod sg virtio_pci virtio_blk virtio_scsi
+xhci_pci ehci_pci uhci_hcd ohci_pci usb_storage uas hid_generic usbhid hid_logitech hid_logitech_dj hid_logitech_hidpp atkbd i8042
+isofs nls_utf8 nls_cp437 nls_iso8859_1 efivarfs
+e1000 e1000e igc igb r8169 tg3 atl1c alx forcedeth sky2 via_rhine 8139too 8139cp r8152 ax88179_178a asix cdc_ether cdc_ncm rndis_host virtio_net
